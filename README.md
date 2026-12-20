@@ -30,6 +30,25 @@ Cloudflare Pages/Workers and watches the result back to you.
 
 ---
 
+## Architecture diagram
+
+```text
+ WHAT <Astro app sentence>
+        │
+        ▼  INIT (zero interactivity)
+ ┌──────────────────────────────────────────────────────────────┐
+ │ STAGE-100…700  Astro + Cloudflare Edge synthesis             │
+ │  need → 5W2H → vision → architecture → quota → simulate      │
+ └──────────────────────────────────────────────────────────────┘
+        │
+        ▼
+ Astro repo ──GitHub API──▶ CI build/test ──▶ Workers/Pages deploy
+        │
+   STAGE-999: SUCCESS_DELIVERY   /   BURNOUT-000: FREE_TIER_OVERFLOW
+```
+
+---
+
 ## Requirements
 
 - Any agent capable of loading a system prompt (or the `skills` CLI).
